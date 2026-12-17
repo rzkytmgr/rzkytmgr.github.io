@@ -20,11 +20,11 @@
         "prepare": "husky"
     },
     "dependencies": {
-        "@astrojs/markdown-remark": "7.3.10",
-        "@astrojs/mdx": "8.1.6",
-        "@astrojs/sitemap": "3.7.7",
+        "@astrojs/markdown-remark": "7.4.0",
+        "@astrojs/mdx": "8.2.0",
+        "@astrojs/sitemap": "3.7.8",
         "@fontsource-variable/source-serif-4": "^5.3.2",
-        "astro": "^7.4.14",
+        "astro": "^7.5.1",
         "github-slugger": "^2.0.0",
         "gray-matter": "^4.0.3",
         "rehype-pretty-code": "^0.14.6",

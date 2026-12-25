@@ -4,8 +4,8 @@ import matter from "gray-matter";
 import { toIsoDate } from "@/lib/utils/date";
 
 const SECTIONS = {
-    writeups: "blog",
-    showcase: "showcase",
+    writeups: "post",
+    showcase: "projects",
     laboratory: "lab",
 } as const;
 

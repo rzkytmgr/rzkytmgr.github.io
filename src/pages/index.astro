@@ -1,96 +1,198 @@
 ---
 import { getCollection } from "astro:content";
 import MainLayout from "@/layouts/main-layout.astro";
-import Hero from "@/components/home/hero.astro";
-import HomeSection from "@/components/home/home-section.astro";
 import WriteupCard from "@/components/writeups/writeup-card.astro";
-import ExplorationItem from "@/components/home/exploration-item.astro";
-import ShowcaseCard from "@/components/showcase/showcase-card.astro";
-import LabRowItem from "@/components/laboratory/lab-row-item.astro";
+import ListFilterBar from "@/components/list/list-filter-bar.astro";
 import { config } from "@/lib/config";
+import "@/styles/lists.css";
+import "@/styles/home.css";
 
-const [writeups, showcases, laboratory, exploration] = await Promise.all([
-    getCollection("writeups"),
-    getCollection("showcase"),
-    getCollection("laboratory"),
-    getCollection("exploration"),
-]);
+const writeups = await getCollection("writeups");
 
 const byNewest = (
     a: { data: { date: string } },
     b: { data: { date: string } },
 ) => Date.parse(b.data.date) - Date.parse(a.data.date);
 
-const writeupItems = writeups.sort(byNewest).slice(0, 6);
-const showcaseItems = showcases.sort(byNewest).slice(0, 3);
-const laboratoryItems = laboratory.sort(byNewest).slice(0, 4);
-const explorationItems = exploration.sort(byNewest).slice(0, 4);
+const items = [...writeups].sort(byNewest);
+
+// Category tabs with counts, alphabetical.
+const tagCounts = new Map<string, number>();
+for (const item of items) {
+    tagCounts.set(item.data.tag, (tagCounts.get(item.data.tag) ?? 0) + 1);
+}
+const options = [...tagCounts.entries()]
+    .map(([label, count]) => ({ label, count }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+
+// Stroke icons (24px grid) for the hero social links, keyed by lower-cased social name.
+const socialIcons: Record<string, string> = {
+    // Filled, round GitHub mark (overrides the svg's stroke styling).
+    github: '<path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>',
+    stackoverflow:
+        '<path d="M5 15v5h14v-5"/><path d="M8.5 17h7"/><path d="m8.8 13.6 7 1.4"/><path d="m9.9 10.1 6.5 3"/><path d="m11.9 6.9 5.5 4.6"/><path d="m15 4.1 4.2 5.7"/>',
+    // Filled, square LinkedIn logo (letters are cut out of the square).
+    linkedin:
+        '<path fill="currentColor" stroke="none" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>',
+    // Filled Discord mark.
+    discord:
+        '<path fill="currentColor" stroke="none" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.1.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.956-2.418 2.157-2.418 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.086-2.157-2.42 0-1.332.955-2.418 2.157-2.418 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419z"/>',
+    email: '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+};
+// Brand colours shown on hover. GitHub's brand is near-black, so it follows the text colour to stay visible in dark mode.
+const socialBrands: Record<string, string> = {
+    github: "var(--c-text)",
+    stackoverflow: "#f48024",
+    linkedin: "#0a66c2",
+    email: "var(--c-text)",
+    discord: "#5865f2",
+};
+const socialLinks: {
+    name: string;
+    title?: string;
+    href: string;
+    icon: string;
+    brand: string;
+    external: boolean;
+}[] = [
+    {
+        name: "Email",
+        title: config.author.email,
+        href: `mailto:${config.author.email}`,
+        icon: socialIcons.email,
+        brand: socialBrands.email,
+        external: false,
+    },
+    ...config.author.social.map((s) => ({
+        name: s.name,
+        title: s.title,
+        href: s.href,
+        icon: socialIcons[s.name.toLowerCase()] ?? socialIcons.link,
+        brand: socialBrands[s.name.toLowerCase()] ?? "var(--c-text)",
+        external: true,
+    })),
+];
+
+// Each half of the tagline sits on its own line.
+const heading = config.ui.home.hero.heading;
+const commaAt = heading.indexOf(",");
+const headingA = commaAt > -1 ? heading.slice(0, commaAt + 1) : heading;
+const headingB = commaAt > -1 ? heading.slice(commaAt + 1) : "";
 ---
 
 <MainLayout description={config.ui.home.hero.subheading}>
-    <main
-        id="main-content"
-        class="mx-auto w-full max-w-6xl px-5 py-20 md:py-32 sm:px-6"
-    >
-        <Hero
-            author={{ name: config.author.name, title: config.author.title }}
-            heading={config.ui.home.hero.heading}
-            subheading={config.ui.home.hero.subheading}
-        />
+    <main id="main-content" class="site-page home-page">
+        <section class="hero">
+            <div class="hello">Personal corner of the Internet</div>
+            <h1>
+                <span class="line">{headingA}</span>
+                {headingB && <span class="line">{headingB.trim()}</span>}
+            </h1>
+            <p>{config.ui.home.hero.subheading}</p>
+            <div class="me">
+                <img src={config.author.avatar} alt="" data-hero-avatar />
+                <div class="who">
+                    {config.author.name}
+                    <small>{config.author.title}</small>
+                </div>
+                <div class="socials">
+                    {socialLinks.map((l) => (
+                        <a
+                            class="social-icon"
+                            style={`--brand: ${l.brand}`}
+                            href={l.href}
+                            aria-label={l.name}
+                            title={l.title ?? l.name}
+                            {...(l.external
+                                ? { target: "_blank", rel: "noopener" }
+                                : {})}
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                set:html={l.icon}
+                            />
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </section>
 
-        <HomeSection
+        <section
             id="writeups"
-            title={config.ui.home.sections.writeups}
-            linkHref="/blog/"
-            class="mb-8"
+            class="list-page"
+            data-list-filter
+            data-view="card"
+            data-view-key="writeups-view"
         >
-            <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {writeupItems.map((entry) => (
-                    <div>
-                        <WriteupCard writeup={entry.data} />
-                    </div>
-                ))}
-            </div>
-        </HomeSection>
+            <script is:inline>
+                (function () {
+                    try {
+                        var section = document.currentScript.parentElement;
+                        var view = localStorage.getItem(
+                            section.dataset.viewKey,
+                        );
+                        if (view === "card" || view === "list") {
+                            section.dataset.view = view;
+                        }
+                    } catch (e) {}
+                })();
+            </script>
+            <h2 class="sr-only">{config.ui.pages.writeups.heading}</h2>
 
-        <HomeSection
-            id="laboratory"
-            title={config.ui.home.sections.laboratory}
-            linkHref="/lab/"
-            linkLabel="View archived"
-        >
-            <div class="mt-8 border-t border-smooth-border">
-                {laboratoryItems.map((entry, index) => (
-                    <LabRowItem experiment={entry.data} index={index} />
-                ))}
-            </div>
-        </HomeSection>
+            <ListFilterBar
+                noun="writeups"
+                total={items.length}
+                options={options}
+                rss={config.rss}
+                defaultView="card"
+            />
 
-        <HomeSection
-            id="showcase"
-            title={config.ui.home.sections.showcase}
-            linkHref="/showcase/"
-            class="mb-8"
-        >
-            <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {showcaseItems.map((entry) => (
-                    <div>
-                        <ShowcaseCard showcase={entry.data} />
-                    </div>
+            <ul class="rows">
+                {items.map(({ data }) => (
+                    <li
+                        data-filter-item
+                        data-filter-tag={data.tag}
+                        data-search={`${data.title} ${data.description}`.toLowerCase()}
+                    >
+                        <a class="row" href={`/post/${data.slug}/`}>
+                            <span class="d">{data.date}</span>
+                            <span class="t">
+                                <span class="tt" title={data.title}>
+                                    {data.title}
+                                </span>
+                                <svg
+                                    class="rm"
+                                    aria-hidden="true"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <path d="M7 17 17 7" />
+                                    <path d="M8 7h9v9" />
+                                </svg>
+                            </span>
+                            <span class="tag">{data.tag}</span>
+                        </a>
+                        <WriteupCard writeup={data} />
+                    </li>
                 ))}
-            </div>
-        </HomeSection>
+            </ul>
 
-        <HomeSection
-            id="exploration"
-            title={config.ui.home.sections.exploration}
-            class="mb-8"
-        >
-            <ol class="list-none grid grid-cols-1 gap-x-8 gap-y-0 p-0 md:grid-cols-2">
-                {explorationItems.map((entry, index) => (
-                    <ExplorationItem item={entry.data} index={index} />
-                ))}
-            </ol>
-        </HomeSection>
+            <p class="list-empty" data-empty-message hidden>
+                No writeups match your search or filter.
+            </p>
+        </section>
+
+        <script src="../scripts/list-filter.ts"></script>
+        <script src="../scripts/list-view.ts"></script>
     </main>
 </MainLayout>

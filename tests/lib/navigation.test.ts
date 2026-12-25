@@ -4,14 +4,14 @@ import { isNavActive, NAV_ITEMS } from "@/lib/navigation";
 describe("isNavActive", () => {
     it("matches home only on the root path", () => {
         expect(isNavActive("/", "/")).toBe(true);
-        expect(isNavActive("/", "/blog/")).toBe(false);
+        expect(isNavActive("/", "/post/")).toBe(false);
     });
 
     it("matches a section and every page inside it", () => {
-        expect(isNavActive("/blog/", "/blog/")).toBe(true);
-        expect(isNavActive("/blog/", "/blog/some-post/")).toBe(true);
-        expect(isNavActive("/blog/", "/blog")).toBe(true);
-        expect(isNavActive("/blog/", "/bookmarks/")).toBe(false);
+        expect(isNavActive("/post/", "/post/")).toBe(true);
+        expect(isNavActive("/post/", "/post/some-post/")).toBe(true);
+        expect(isNavActive("/post/", "/post")).toBe(true);
+        expect(isNavActive("/post/", "/bookmarks/")).toBe(false);
     });
 
     it("uses trailing slashes for every navigation link", () => {

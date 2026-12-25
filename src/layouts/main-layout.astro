@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import "@/styles/shell.css";
 
 import { config } from "@/lib/config";
 import { NAV_ITEMS } from "@/lib/navigation";
@@ -72,6 +73,12 @@ const structuredData =
             <link rel="canonical" href={canonical} />
         )}
         <link rel="icon" href="/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Sans:wght@600&display=swap"
+            rel="stylesheet"
+        />
         <link
             rel="alternate"
             type="application/rss+xml"
@@ -142,20 +149,15 @@ const structuredData =
         <Sidebar items={NAV_ITEMS} />
 
         <div id="app">
-            <Navbar title={config.title} items={NAV_ITEMS} />
+            <Navbar
+                title={config.title}
+                items={NAV_ITEMS}
+                avatar={config.author.avatar}
+            />
 
             <slot />
 
-            <Footer
-                title={config.title}
-                social={[
-                    ...config.author.social,
-                    { name: "Email", href: `mailto:${config.author.email}` },
-                    { name: "RSS", href: config.rss },
-                ]}
-                description={config.ui.footer.description}
-                copyright={config.author.name}
-            />
+            <Footer name={config.author.name} />
         </div>
         <script is:inline>
             document

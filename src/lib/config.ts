@@ -5,11 +5,14 @@ import matter from "gray-matter";
 export type AuthorSocialType = Readonly<{
     name: string;
     href: string;
+    // Hover text; defaults to the name.
+    title?: string;
 }>;
 
 export type AuthorType = Readonly<{
     name: string;
     title: string;
+    avatar?: string;
     location?: string;
     email: string;
     social: AuthorSocialType[];
@@ -60,6 +63,7 @@ export type AppConfigType = Readonly<{
         pages: Readonly<{
             showcase: Readonly<{
                 heading: string;
+                tagline: string;
                 description: string;
             }>;
             bookmarks: Readonly<{
@@ -72,15 +76,13 @@ export type AppConfigType = Readonly<{
             }>;
             laboratory: Readonly<{
                 heading: string;
+                tagline: string;
                 description: string;
             }>;
             about: Readonly<{
                 heading: string;
                 description: string;
             }>;
-        }>;
-        footer: Readonly<{
-            description: string;
         }>;
     }>;
 }>;

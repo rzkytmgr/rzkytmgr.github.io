@@ -69,8 +69,8 @@ export const GET: APIRoute = async () => {
 
             return `    <item>
       <title>${escapeXml(post.data.title)}</title>
-      <link>${baseUrl}/blog/${post.data.slug}/</link>
-      <guid>${baseUrl}/blog/${post.data.slug}/</guid>
+      <link>${baseUrl}/post/${post.data.slug}/</link>
+      <guid>${baseUrl}/post/${post.data.slug}/</guid>
       <description>${escapeXml(post.data.description)}</description>${pubDate ? `\n      <pubDate>${pubDate}</pubDate>` : ""}
     </item>`;
         })

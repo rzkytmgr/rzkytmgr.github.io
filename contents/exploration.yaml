@@ -1,20 +1,70 @@
 - id: READING-01
-  title: Released My First Open Source Project on GitHub
-  category: Open Source
-  link: https://github.com/
-  date: "Jun 27, 2026"
+  title: Reading Stack Traces Backwards
+  author: Jane Doe
+  date: "2024"
+  quote: The line that throws is rarely the line that is wrong.
+  link: https://example.com/reading-stack-traces-backwards
+  added: "Dec 09, 2026"
 - id: READING-02
-  title: Published an Article About Modern Frontend Development
-  category: Writing
-  link: https://dev.to/
-  date: "Jul 09, 2026"
+  title: Indexes Are a Promise to the Query Planner
+  author: Alex Rivera
+  date: "2023"
+  quote: Every index you add is a bet that reads will outnumber writes, and the database will hold you to it every time a row changes.
+  link: https://example.com/indexes-are-a-promise
+  added: "Dec 08, 2026"
 - id: READING-03
-  title: Launched a Developer Portfolio Template
-  category: Product Launch
-  link: https://www.producthunt.com/
-  date: "Aug 16, 2026"
+  title: Logs, Metrics, and the Questions You Forgot to Ask
+  author: Sam Patel
+  date: "2025"
+  quote: Dashboards answer the questions you had last month. Logs are where you go for the ones you have tonight.
+  link: https://example.com/logs-metrics-questions
+  added: "Dec 07, 2026"
 - id: READING-04
-  title: Started a New Role as Full Stack Developer
-  category: Career
-  link: https://www.linkedin.com/
-  date: "Sep 03, 2026"
+  title: Versioning Is a Last Resort
+  author: Morgan Lee
+  date: "2022"
+  quote: Most breaking changes are additive changes that nobody had the patience to design.
+  link: https://example.com/versioning-is-a-last-resort
+  added: "Dec 06, 2026"
+- id: READING-05
+  title: The Queue Is Not the Problem
+  author: Chris Tanaka
+  date: "2024"
+  quote: A job that cannot run twice safely will, sooner or later, run twice.
+  link: https://example.com/the-queue-is-not-the-problem
+  added: "Dec 05, 2026"
+- id: READING-06
+  title: Small Pull Requests, Fewer Surprises
+  author: Riley Morgan
+  date: "2021"
+  quote: Reviewers do not read a two-thousand-line diff. They scroll through it, approve it, and hope the tests were written by someone more careful.
+  link: https://example.com/small-pull-requests
+  added: "Dec 04, 2026"
+- id: READING-07
+  title: Timeouts Are a Design Decision
+  author: Jordan Kim
+  date: "2023"
+  quote: If you did not choose a timeout, the library chose one for you, and it was probably infinity.
+  link: https://example.com/timeouts-are-a-design-decision
+  added: "Dec 03, 2026"
+- id: READING-08
+  title: Writing the README Before the Code
+  author: Taylor Nguyen
+  date: "2020"
+  quote: If the usage example is awkward to write, the API will be awkward to use.
+  link: https://example.com/readme-before-code
+  added: "Dec 02, 2026"
+- id: READING-09
+  title: What a Migration Script Owes You
+  author: Casey Brooks
+  date: "2025"
+  quote: "A migration has three jobs: change the schema, keep the old code working until it is gone, and tell you clearly when it fails halfway."
+  link: https://example.com/what-a-migration-owes-you
+  added: "Dec 01, 2026"
+- id: READING-10
+  title: Measure, Then Guess Less
+  author: Avery Santos
+  date: "2022"
+  quote: The slow part of the system is almost never the part you were proud of optimizing.
+  link: https://example.com/measure-then-guess-less
+  added: "Nov 30, 2026"

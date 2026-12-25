@@ -17,7 +17,6 @@ const writeups = defineCollection({
         slug: z.string(),
         title: z.string(),
         description: z.string(),
-        thumbnail: z.string(),
         date: z.string(),
         reading_time: z.string(),
     }),
@@ -62,12 +61,10 @@ const laboratory = defineCollection({
         slug: z.string(),
         title: z.string(),
         description: z.string(),
-        thumbnail: z.string(),
         category: z.string(),
         stack: z.array(z.string()),
         date: z.string(),
         reading_time: z.string(),
-        is_archive: z.boolean(),
         links: z
             .array(
                 z.object({
@@ -84,9 +81,14 @@ const exploration = defineCollection({
     schema: z.object({
         id: z.string(),
         title: z.string(),
-        category: z.string(),
-        link: z.string(),
+        author: z.string(),
+        // Publication year of the linked piece, shown in the citation.
         date: z.string(),
+        // A passage quoted from the piece after reading it, kept verbatim with its own punctuation.
+        quote: z.string().optional(),
+        link: z.string().url(),
+        // When it was saved here; used only for ordering.
+        added: z.string(),
     }),
 });
 

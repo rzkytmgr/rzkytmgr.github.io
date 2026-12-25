@@ -112,6 +112,9 @@
         var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
     --font-serif: var(--font-source-serif-4), ui-serif, Georgia, serif;
 
+    --container-site: 70rem;
+    --breakpoint-toc: 68.75rem;
+
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-smooth-border: var(--smooth-border);
@@ -205,6 +208,7 @@ html[data-sidebar-open] #app {
 
 html[data-sidebar-open] #sidebar {
     transform: none;
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
 }
 
 @media (min-width: 768px) {
@@ -237,27 +241,27 @@ html[data-theme="charcoal"] .theme-toggle__sun {
 }
 
 .markdown-body h1 {
-    @apply mb-6 mt-12 scroll-mt-24 text-3xl font-bold tracking-tight text-zinc-950 md:text-4xl dark:text-zinc-50;
+    @apply mb-6 mt-12 scroll-mt-24 text-[32px]/[1.25] font-bold tracking-tight text-zinc-950 md:text-[36px]/[1.25] dark:text-zinc-50;
 }
 
 .markdown-body h2 {
-    @apply mb-4 mt-12 scroll-mt-24 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50;
+    @apply mb-4 mt-12 scroll-mt-24 text-[26px]/[1.3] font-bold tracking-tight text-zinc-950 dark:text-zinc-50;
 }
 
 .markdown-body h3 {
-    @apply mb-3 mt-10 scroll-mt-24 text-xl font-bold text-zinc-950 dark:text-zinc-50;
+    @apply mb-3 mt-10 scroll-mt-24 text-[22px]/[1.35] font-bold text-zinc-950 dark:text-zinc-50;
 }
 
 .markdown-body h4 {
-    @apply mb-2 mt-8 scroll-mt-24 text-lg font-bold text-zinc-950 dark:text-zinc-50;
+    @apply mb-2 mt-8 scroll-mt-24 text-[20px]/[1.4] font-bold text-zinc-950 dark:text-zinc-50;
 }
 
 .markdown-body h5 {
-    @apply mb-2 mt-6 scroll-mt-24 text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100;
+    @apply mb-2 mt-6 scroll-mt-24 text-[18px]/[1.45] font-semibold tracking-tight text-zinc-900 dark:text-zinc-100;
 }
 
 .markdown-body h6 {
-    @apply mb-2 mt-6 scroll-mt-24 text-sm font-semibold text-zinc-900 dark:text-zinc-100;
+    @apply mb-2 mt-6 scroll-mt-24 text-[16px]/[1.5] font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400;
 }
 
 .markdown-body p {
@@ -273,11 +277,11 @@ html[data-theme="charcoal"] .theme-toggle__sun {
 }
 
 .markdown-body blockquote {
-    @apply my-6 border-l-2 border-zinc-300 py-1 pl-5 text-zinc-600 dark:border-neutral-300 dark:text-zinc-400;
+    @apply my-6 border-l-2 border-zinc-300 py-1 pl-5 text-[18px] text-zinc-600 dark:border-neutral-300 dark:text-zinc-400;
 }
 
 .markdown-body .markdown-alert {
-    @apply my-6 rounded-md border p-4 text-sm;
+    @apply my-6 rounded-md border p-4 text-[16px];
     --markdown-alert-accent: #1f6feb;
     --markdown-alert-bg: rgba(31, 111, 235, 0.06);
     --markdown-alert-border: rgba(31, 111, 235, 0.22);
@@ -350,6 +354,20 @@ html[data-theme="charcoal"] .theme-toggle__sun {
     @apply leading-relaxed text-zinc-700 dark:text-zinc-300;
 }
 
+/* Body copy: paragraphs, lists and blockquotes share one size and line height. */
+.markdown-body > p,
+.markdown-body > :is(ul, ol) li,
+.markdown-body > :is(ul, ol) li > p,
+.markdown-body blockquote :is(p, li) {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* Alerts stay a step smaller (16px, set on the container) with the same line height. */
+.markdown-body .markdown-alert :is(p:not(.markdown-alert-title), li) {
+    line-height: 1.7;
+}
+
 .markdown-body li::marker {
     color: var(--color-journal-accent-text);
 }
@@ -383,11 +401,11 @@ html[data-theme="charcoal"] .theme-toggle__sun {
 }
 
 .markdown-body :not(pre) > code {
-    @apply rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[0.875em] text-zinc-800 break-words dark:bg-neutral-100 dark:text-zinc-200;
+    @apply rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[15px] text-zinc-800 break-words dark:bg-neutral-100 dark:text-zinc-200;
 }
 
 .markdown-body pre:not([data-language]) {
-    @apply my-6 max-w-full overflow-x-auto rounded-md border border-smooth-border/70 bg-code-block-bg p-4 font-mono text-[0.9em] leading-relaxed;
+    @apply my-6 max-w-full overflow-x-auto rounded-md border border-smooth-border/70 bg-code-block-bg p-4 font-mono text-[13px] leading-[1.7];
 }
 
 .markdown-body figure[data-rehype-pretty-code-figure] {
@@ -399,7 +417,7 @@ html[data-theme="charcoal"] .theme-toggle__sun {
 }
 
 .markdown-body figure[data-rehype-pretty-code-figure] code {
-    @apply font-mono text-[0.9em];
+    @apply font-mono text-[13px] leading-[1.7];
 }
 
 .markdown-body .code-block-label {
@@ -525,7 +543,7 @@ html[data-theme="charcoal"] .theme-toggle__sun {
 }
 
 .markdown-body table {
-    @apply w-full border-collapse text-sm;
+    @apply w-full border-collapse text-[16px];
 }
 
 .markdown-body thead {

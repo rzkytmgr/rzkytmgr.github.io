@@ -29,6 +29,10 @@ const lastModified = contentLastModified();
 export default defineConfig({
     site: config.url,
     trailingSlash: "always",
+    redirects: {
+        "/showcase": "/projects",
+        "/showcase/[...id]": "/projects/[...id]",
+    },
     integrations: [
         mdx(),
         sitemap({

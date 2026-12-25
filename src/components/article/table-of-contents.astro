@@ -25,17 +25,17 @@ const { headings } = Astro.props;
         <div class="relative min-h-0 grow">
             <span
                 aria-hidden="true"
-                class="pointer-events-none absolute top-0 right-0 bottom-0 w-px bg-gradient-to-b from-transparent via-smooth-border to-transparent"
+                class="pointer-events-none absolute top-0 bottom-0 left-0 w-px bg-gradient-to-b from-transparent via-smooth-border to-transparent"
             ></span>
 
-            <ul class="min-h-0 h-full space-y-2.5 overflow-y-auto overscroll-contain pr-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <ul class="min-h-0 h-full space-y-2.5 overflow-y-auto overscroll-contain pl-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {headings.map((heading) => (
                     <li>
                         <a
                             href={`#${heading.id}`}
                             data-toc-link={heading.id}
                             class:list={[
-                                "relative block text-sm leading-snug transition-colors motion-reduce:transition-none hover:text-journal-accent-text dark:hover:text-journal-accent-text",
+                                "relative block text-[13px] leading-snug transition-colors motion-reduce:transition-none hover:text-journal-accent-text dark:hover:text-journal-accent-text",
                                 heading.level === 3 && "pl-4",
                                 heading.level === 4 && "pl-8",
                                 "text-zinc-500",
@@ -44,7 +44,7 @@ const { headings } = Astro.props;
                             <span
                                 aria-hidden="true"
                                 data-toc-marker
-                                class="absolute top-1/2 -right-4 h-4 w-0.5 -translate-y-1/2 rounded-full bg-journal-accent opacity-0 transition-opacity"
+                                class="absolute top-1/2 -left-5 h-4 w-0.5 -translate-y-1/2 rounded-full bg-journal-accent opacity-0 transition-opacity"
                             />
                             {heading.text}
                         </a>

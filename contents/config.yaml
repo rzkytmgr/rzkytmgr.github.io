@@ -5,27 +5,36 @@ url: https://rzkytmgr.github.io
 author:
     name: Rizky Aulia Tumangger
     title: Software Engineer & Cybersecurity Enthusiast
+    avatar: https://avatars.githubusercontent.com/u/56517576?s=56
     location: Malang, ID
     email: rzkytmgr@gmail.com
     social:
         - name: Github
           href: https://github.com/rzkytmgr
-        - name: Stackoverflow
+        - name: StackOverflow
           href: https://stackoverflow.com/users/ruzky
+        - name: LinkedIn
+          href: https://www.linkedin.com/in/rzkytmgr/
+        - name: Discord
+          href: https://discord.com/users/406451723440488448
+          # Shown on hover; Discord profile links use the numeric user ID, not the username.
+          title: .glamourass
 rss: /rss.xml
 ui:
     home:
         hero:
-            heading: Understanding technology, one question at a time.
+            heading: Small curiosities, followed all the way down.
             subheading: This is my corner of the internet. A place where curiosity turns into projects, questions become experiments, and ideas evolve into something worth sharing. I document what I build, what I discover, and the lessons I learn so I can revisit them later and hopefully help someone else along the way.
         sections:
-            writeups: Latest Writeups
-            showcase: Showcases & Projects
-            exploration: Worth to Explore
-            laboratory: Laboratory & Experiments
+            writeups: Writeups
+            showcase: Projects
+            exploration: Reading
+            laboratory: Laboratory
     pages:
         showcase:
-            heading: Showcase
+            heading: Projects
+            # Large line in the page header; `heading` stays the page title.
+            tagline: Things I built, some of them shipped
             description: Projects I have built and worked on. Selected works spanning product design, development, and engineering.
         bookmarks:
             heading: Bookmarks
@@ -35,12 +44,12 @@ ui:
             description: Long-form notes on software engineering, architecture, and systems. The lessons I want to remember.
         laboratory:
             heading: Laboratory
-            description: Experiments and explorations. Small projects where I test ideas, learn new tools, and document what works.
+            # Large line in the page header; `heading` stays the page title.
+            tagline: Trying things out, running random experiment
+            description: A space for trying random ideas, exploring new things, and experimenting with whatever sparks my curiosity.
         about:
             heading: About
             description: Who I am and what this place is for.
-    footer:
-        description: A working notebook on software engineering, architecture, systems, and the experiments in between.
 resume:
     overview: Software engineer focused on building reliable web systems and clean interfaces. I enjoy taking ideas from rough concept to working product — designing the architecture, writing the code, and refining the details until they feel right.
     workExperience:

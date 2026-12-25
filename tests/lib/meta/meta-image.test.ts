@@ -49,9 +49,9 @@ describe("metaImagePath", () => {
     it("maps page URLs to their generated image", () => {
         expect(metaImagePath("/")).toBe("/assets/meta/index.jpg");
         expect(metaImagePath("/about")).toBe("/assets/meta/about.jpg");
-        expect(metaImagePath("/blog/")).toBe("/assets/meta/blog.jpg");
-        expect(metaImagePath("/blog/some-post/")).toBe(
-            "/assets/meta/blog/some-post.jpg",
+        expect(metaImagePath("/post/")).toBe("/assets/meta/post.jpg");
+        expect(metaImagePath("/post/some-post/")).toBe(
+            "/assets/meta/post/some-post.jpg",
         );
         expect(metaImagePath("/404.html")).toBe("/assets/meta/404.jpg");
     });
@@ -71,7 +71,10 @@ describe("truncate", () => {
 });
 
 describe.skipIf(!hasDist)("generated meta images (bundled)", () => {
-    const pages = htmlFiles(distDir);
+    // Redirect stubs (e.g. the old /showcase/ URLs) have no social image of their own.
+    const pages = htmlFiles(distDir).filter(
+        (file) => !readFileSync(file, "utf8").includes('http-equiv="refresh"'),
+    );
 
     it("covers every page with its own 1200×630 JPEG", () => {
         const images = new Set<string>();

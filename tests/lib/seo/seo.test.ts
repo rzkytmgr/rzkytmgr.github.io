@@ -36,7 +36,7 @@ describe("contentLastModified", () => {
     const dates = contentLastModified();
 
     it("dates every article from its frontmatter", () => {
-        expect(dates.get("/blog/observability-for-small-teams/")).toBe(
+        expect(dates.get("/post/observability-for-small-teams/")).toBe(
             "2026-08-22",
         );
         expect(dates.get("/lab/automating-ci-cd-deployment-pipeline/")).toBe(
@@ -45,17 +45,45 @@ describe("contentLastModified", () => {
     });
 
     it("dates listings and home by their newest entry", () => {
-        expect(dates.get("/blog/")).toBe("2026-10-30");
-        expect(dates.get("/showcase/")).toBe("2026-11-12");
+        expect(dates.get("/post/")).toBe("2026-10-30");
+        expect(dates.get("/projects/")).toBe("2026-11-12");
         expect(dates.get("/")).toBe("2026-11-12");
     });
 });
 
+function sitemapHasNoShowcase(): boolean {
+    const file = path.join(distDir, "sitemap-0.xml");
+
+    return (
+        !existsSync(file) || !readFileSync(file, "utf8").includes("/showcase/")
+    );
+}
+
 describe.skipIf(!hasDist)("SEO metadata (bundled)", () => {
-    const pages = htmlFiles(distDir).map((file) => ({
+    const allPages = htmlFiles(distDir).map((file) => ({
         route: routeOf(file),
         html: readFileSync(file, "utf8"),
     }));
+    // Redirect stubs (e.g. the old /showcase/ URLs) are checked separately below.
+    const isRedirect = (html: string) => html.includes('http-equiv="refresh"');
+    const pages = allPages.filter(({ html }) => !isRedirect(html));
+
+    it("redirects the old /showcase/ URLs to /projects/", () => {
+        const redirects = new Map(
+            allPages
+                .filter(({ html }) => isRedirect(html))
+                .map(({ route, html }) => [
+                    route,
+                    read(html, /http-equiv="refresh" content="0;url=([^"]+)"/),
+                ]),
+        );
+
+        expect(redirects.get("/showcase/")).toBe("/projects/");
+        expect(redirects.get("/showcase/devnotes-knowledge-base/")).toBe(
+            "/projects/devnotes-knowledge-base/",
+        );
+        expect(sitemapHasNoShowcase()).toBe(true);
+    });
 
     it("gives every page a unique, branded title", () => {
         const titles = pages.map(({ route, html }) => {
@@ -105,7 +133,7 @@ describe.skipIf(!hasDist)("SEO metadata (bundled)", () => {
 
     it("marks articles up as articles with structured data", () => {
         for (const { route, html } of pages) {
-            const section = /^\/(blog|lab|showcase)\/[^/]+\/$/.exec(route)?.[1];
+            const section = /^\/(post|lab|projects)\/[^/]+\/$/.exec(route)?.[1];
             const ldJson = read(
                 html,
                 /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
@@ -121,7 +149,7 @@ describe.skipIf(!hasDist)("SEO metadata (bundled)", () => {
                 read(html, /<meta property="og:type" content="([^"]*)"/),
             ).toBe("article");
             expect(data["@type"]).toBe(
-                section === "blog" ? "BlogPosting" : "Article",
+                section === "post" ? "BlogPosting" : "Article",
             );
             expect(data.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/);
             expect(data.url).toBe(`${SITE}${route}`);
@@ -176,7 +204,7 @@ describe.skipIf(!hasDist)("SEO metadata (bundled)", () => {
         expect(sitemap).not.toContain("/bookmarks/");
 
         for (const [, loc, lastmod] of entries) {
-            if (/\/(blog|lab|showcase)\/[^/]+\/$/.test(loc)) {
+            if (/\/(post|lab|projects)\/[^/]+\/$/.test(loc)) {
                 expect(lastmod, loc).toBeTruthy();
             }
         }

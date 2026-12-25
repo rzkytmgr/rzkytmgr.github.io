@@ -70,6 +70,12 @@ if (root) {
                 (pill.dataset.filterKey ?? "all") === (selected ?? "all");
 
             pill.setAttribute("aria-pressed", String(active));
+
+            // Pages with their own tab styling opt out of the utility classes.
+            if (pill.hasAttribute("data-filter-plain")) {
+                return;
+            }
+
             pill.classList.remove(
                 ...(active ? pillIdleClasses : pillActiveClasses),
             );

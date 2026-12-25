@@ -1,0 +1,140 @@
+---
+import { getCollection } from "astro:content";
+import PageHero from "@/components/list/page-hero.astro";
+import MainLayout from "@/layouts/main-layout.astro";
+import { brandIcon, icon } from "@/components/icons";
+import { config } from "@/lib/config";
+import "@/styles/lists.css";
+
+// Only the first few stack items are listed; the rest collapse into "n+".
+const STACK_LIMIT = 3;
+
+const projects = await getCollection("showcase");
+
+const items = [...projects]
+    .sort((a, b) => Date.parse(b.data.date) - Date.parse(a.data.date))
+    .map(({ data }) => ({
+        ...data,
+        href: `/projects/${data.slug}/`,
+        year: new Date(Date.parse(data.date)).getFullYear(),
+    }));
+---
+
+<MainLayout
+    title={config.ui.pages.showcase.heading}
+    description={config.ui.pages.showcase.description}
+>
+    <main id="main-content" class="site-page">
+        <section class="list-page projects-page">
+            <PageHero
+                size="sm"
+                heading={config.ui.pages.showcase.tagline}
+                description={config.ui.pages.showcase.description}
+            />
+
+            <ul class="proj-list">
+                {items.map((item, index) => (
+                    <li class="proj-item">
+                        <details
+                            class="proj-details"
+                            name="projects"
+                            open={index === 0}
+                        >
+                            <summary class="proj-head">
+                                <span class="proj-title">{item.title}</span>
+                                <span class="proj-meta">{item.category}</span>
+                                <span class="proj-meta">{item.year}</span>
+                                <span
+                                    class="proj-chev"
+                                    set:html={icon("chevron-down")}
+                                />
+                            </summary>
+                            <div class="proj-body">
+                                <a
+                                    class="proj-thumb"
+                                    href={item.href}
+                                    tabindex="-1"
+                                    aria-hidden="true"
+                                >
+                                    <img
+                                        src={item.thumbnail}
+                                        alt=""
+                                        width="480"
+                                        height="300"
+                                        loading="lazy"
+                                    />
+                                </a>
+                                <div>
+                                    <p class="proj-desc">{item.description}</p>
+                                    {item.tech_stack.length > 0 && (
+                                        <ul class="proj-stack">
+                                            {item.tech_stack
+                                                .slice(0, STACK_LIMIT)
+                                                .map((tech) => (
+                                                    <li>{tech}</li>
+                                                ))}
+                                            {item.tech_stack.length >
+                                                STACK_LIMIT && (
+                                                <li
+                                                    title={item.tech_stack
+                                                        .slice(STACK_LIMIT)
+                                                        .join(", ")}
+                                                >
+                                                    {`${item.tech_stack.length - STACK_LIMIT}+`}
+                                                </li>
+                                            )}
+                                        </ul>
+                                    )}
+                                    <p class="proj-foot">
+                                        <a href={item.href}>
+                                            <span>Read more</span>
+                                        </a>
+                                        {(item.link?.preview ||
+                                            item.link?.repository) && (
+                                            <span
+                                                class="proj-sep"
+                                                aria-hidden="true"
+                                            />
+                                        )}
+                                        {item.link?.preview && (
+                                            <a
+                                                href={item.link.preview}
+                                                target="_blank"
+                                                rel="noopener"
+                                            >
+                                                <Fragment
+                                                    set:html={icon(
+                                                        "globe",
+                                                        "proj-ic",
+                                                    )}
+                                                />
+                                                <span>Live</span>
+                                            </a>
+                                        )}
+                                        {item.link?.repository && (
+                                            <a
+                                                href={item.link.repository}
+                                                target="_blank"
+                                                rel="noopener"
+                                            >
+                                                <Fragment
+                                                    set:html={brandIcon(
+                                                        "github",
+                                                        "proj-ic",
+                                                    )}
+                                                />
+                                                <span>Source</span>
+                                            </a>
+                                        )}
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    </main>
+</MainLayout>
+
+<script src="../../scripts/project-accordion.ts"></script>

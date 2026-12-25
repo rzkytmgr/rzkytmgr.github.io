@@ -19,7 +19,6 @@ const data = entry.data;
 <ArticlePage
     entry={entry}
     basePath="/lab/"
-    isArchive={data.is_archive}
     meta={{
         kind: "Article",
         section: "Laboratory",
@@ -30,8 +29,5 @@ const data = entry.data;
         tagline: data.category,
         reading_time: estimateReadingTime(entry.body ?? ""),
         links: data.links,
-        archiveNotice: data.is_archive
-            ? "This experiment has been archived and is no longer maintained. Some information or links may be outdated."
-            : undefined,
     }}
 />

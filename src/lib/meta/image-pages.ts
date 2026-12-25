@@ -26,16 +26,10 @@ export async function getMetaImagePages(): Promise<MetaImagePage[]> {
             section: "About",
         },
         {
-            path: "blog",
-            title: pages.writeups.heading,
-            description: pages.writeups.description,
-            section: "Writeups",
-        },
-        {
-            path: "showcase",
+            path: "projects",
             title: pages.showcase.heading,
             description: pages.showcase.description,
-            section: "Showcase",
+            section: "Projects",
         },
         {
             path: "lab",
@@ -67,17 +61,17 @@ export async function getMetaImagePages(): Promise<MetaImagePage[]> {
     return [
         ...staticPages,
         ...writeups.map(({ data }) => ({
-            path: `blog/${data.slug}`,
+            path: `post/${data.slug}`,
             title: data.title,
             description: data.description,
             section: "Writeup",
             tag: data.tag,
         })),
         ...showcases.map(({ data }) => ({
-            path: `showcase/${data.slug}`,
+            path: `projects/${data.slug}`,
             title: data.title,
             description: data.description,
-            section: "Showcase",
+            section: "Projects",
             tag: data.category,
         })),
         ...experiments.map(({ data }) => ({

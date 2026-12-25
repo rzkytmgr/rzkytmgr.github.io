@@ -1,6 +1,7 @@
 import { createGlowTexture } from "@/scripts/bitmap";
 import { bindImageProtection } from "@/scripts/protect-images";
 import { bindSearchShortcut } from "@/scripts/search-shortcut";
+import { bindShell } from "@/scripts/shell";
 
 const LIGHT_THEME = "clean-light";
 const DARK_THEME = "charcoal";
@@ -30,6 +31,7 @@ function getInitialTheme(): string {
 
 applyTheme(getInitialTheme());
 bindSearchShortcut();
+bindShell();
 bindImageProtection();
 
 if (document.querySelector(".bitmap-glow")) {

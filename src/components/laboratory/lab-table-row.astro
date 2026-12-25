@@ -1,0 +1,39 @@
+---
+import { icon } from "@/components/icons";
+
+interface Props {
+    experiment: {
+        id: string;
+        slug: string;
+        title: string;
+        category: string;
+        date: string;
+    };
+}
+
+const { experiment: data } = Astro.props;
+// "EXP-03" -> "03"
+const number = data.id.replace(/^\D+-?/, "");
+---
+
+<tr
+    data-sort-no={Number.parseInt(number, 10)}
+    data-sort-title={data.title.toLowerCase()}
+    data-sort-date={Date.parse(data.date)}
+>
+    <td class="n">{number}</td>
+    <td class="title">
+        <div class="title-in">
+            <span class="title-main">
+                <a href={`/lab/${data.slug}/`}>{data.title}</a>
+                <span class="doc-ic" aria-hidden="true">
+                    <Fragment set:html={icon("file-text")} />
+                </span>
+            </span>
+            <span class="title-cat">
+                <span class="lab-cat">{data.category}</span>
+            </span>
+        </div>
+    </td>
+    <td class="muted r">{data.date}</td>
+</tr>

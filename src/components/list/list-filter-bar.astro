@@ -1,0 +1,115 @@
+---
+import { icon } from "@/components/icons";
+
+interface Props {
+    /** Used in the aria-label, e.g. "writeups". */
+    noun: string;
+    total: number;
+    options: { label: string; count: number }[];
+    /** Show the RSS icon; pass the feed URL. */
+    rss?: string;
+    /** Label of the non-card layout in the view menu. */
+    listLabel?: string;
+    /** Layout that starts checked in the view menu. */
+    defaultView?: "list" | "card";
+}
+
+const {
+    noun,
+    total,
+    options,
+    rss,
+    listLabel = "List",
+    defaultView = "list",
+} = Astro.props;
+---
+
+<div class="filters">
+    <div
+        class="filter-tabs"
+        role="group"
+        aria-label={`Filter ${noun} by category`}
+    >
+        <button
+            type="button"
+            class="ftab"
+            data-filter-key="all"
+            data-filter-plain
+            aria-pressed="true"
+        >
+            All <span>{total}</span>
+        </button>
+        {options.map(({ label, count }) => (
+            <button
+                type="button"
+                class="ftab"
+                data-filter-key={label}
+                data-filter-plain
+                aria-pressed="false"
+            >
+                {label} <span>{count}</span>
+            </button>
+        ))}
+        <span
+            aria-hidden="true"
+            class="filter-indicator"
+            data-filter-indicator
+        ></span>
+    </div>
+    <div class="filter-actions">
+        {rss && (
+            <a
+                class="filter-rss"
+                href={rss}
+                aria-label="Subscribe RSS"
+                title="Subscribe RSS"
+            >
+                <Fragment set:html={icon("rss")} />
+            </a>
+        )}
+        <div class="view-menu">
+            <button
+                type="button"
+                class="view-menu__btn"
+                id="view-menu-btn"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="view-menu-list"
+                aria-label="Change layout"
+                title="Change layout"
+            >
+                <span class="i-list">
+                    <Fragment set:html={icon("list")} />
+                </span>
+                <span class="i-card">
+                    <Fragment set:html={icon("layout-grid")} />
+                </span>
+                <Fragment set:html={icon("chevron-down", "chev")} />
+            </button>
+            <ul class="view-menu__list" id="view-menu-list" role="menu" hidden>
+                <li role="none">
+                    <button
+                        type="button"
+                        role="menuitemradio"
+                        data-view-set="list"
+                        aria-checked={defaultView === "list" ? "true" : "false"}
+                    >
+                        <Fragment set:html={icon("list")} />
+                        {listLabel}
+                    </button>
+                </li>
+                <li role="none">
+                    <button
+                        type="button"
+                        role="menuitemradio"
+                        data-view-set="card"
+                        aria-checked={defaultView === "card" ? "true" : "false"}
+                    >
+                        <Fragment set:html={icon("layout-grid")} />
+                        Cards
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

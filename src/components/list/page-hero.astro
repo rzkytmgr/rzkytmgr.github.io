@@ -1,0 +1,28 @@
+---
+// Page header in the style of the home hero: small eyebrow, large heading, lead paragraph.
+// `size="sm"` uses a smaller heading; like the home hero, a heading with a comma breaks onto two lines there.
+interface Props {
+    eyebrow?: string;
+    heading: string;
+    description?: string;
+    size?: "lg" | "sm";
+}
+
+const { eyebrow, heading, description, size = "lg" } = Astro.props;
+
+const commaAt = heading.indexOf(",");
+const lines =
+    commaAt > -1
+        ? [heading.slice(0, commaAt + 1), heading.slice(commaAt + 1).trim()]
+        : [heading];
+---
+
+<header class:list={["page-hero", { "page-hero--sm": size === "sm" }]}>
+    {eyebrow && <div class="hello">{eyebrow}</div>}
+    <h1>
+        {lines.map((line) => (
+            <span class="line">{line}</span>
+        ))}
+    </h1>
+    {description && <p>{description}</p>}
+</header>

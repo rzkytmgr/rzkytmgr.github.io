@@ -14,7 +14,7 @@ interface Props {
     reading_time: string;
     date: string;
     description: string;
-    thumbnail: string;
+    thumbnail?: string;
     showActions?: boolean;
     repository?: string;
     preview?: string;
@@ -254,19 +254,21 @@ const shareIconHtml = icon(
         </Fragment>
     )}
 
-    <div
-        class:list={[
-            "relative aspect-video w-full overflow-hidden rounded-md border border-smooth-border/70",
-            archiveNotice ? "mt-3" : "mt-8",
-        ]}
-    >
-        <img
-            src={thumbnail}
-            alt=""
-            loading="eager"
-            class="h-full w-full object-cover"
-        />
-    </div>
+    {thumbnail && (
+        <div
+            class:list={[
+                "relative aspect-video w-full overflow-hidden rounded-md border border-smooth-border/70",
+                archiveNotice ? "mt-3" : "mt-8",
+            ]}
+        >
+            <img
+                src={thumbnail}
+                alt=""
+                loading="eager"
+                class="h-full w-full object-cover"
+            />
+        </div>
+    )}
 
     <p class="mt-6 text-base leading-relaxed text-zinc-600 md:text-lg dark:text-zinc-400">
         {description}

@@ -18,12 +18,12 @@ const data = entry.data;
 
 <ArticlePage
     entry={entry}
-    basePath="/showcase/"
+    basePath="/projects/"
     isArchive={data.is_archive}
     alwaysShowAside
     meta={{
         kind: "Article",
-        section: "Showcase",
+        section: "Projects",
         tags: [data.category, ...data.tech_stack],
     }}
     header={{

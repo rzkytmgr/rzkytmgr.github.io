@@ -51,6 +51,7 @@ const next =
     index >= 0 && index < all.length - 1 ? toPagerItem(all[index + 1]) : null;
 
 const showAside = alwaysShowAside || headings.length > 0;
+const hasToc = headings.length > 0;
 ---
 
 <MainLayout
@@ -60,20 +61,31 @@ const showAside = alwaysShowAside || headings.length > 0;
 >
     <main
         id="main-content"
-        class="m-auto w-full max-w-7xl px-6 pt-6 pb-20 md:pt-8 md:pb-32"
+        class="m-auto w-full max-w-site px-6 pt-6 pb-20 md:pt-8 md:pb-32"
     >
-        <div class="mx-auto grid w-full grid-cols-1 gap-y-12 xl:grid-cols-[minmax(0,1fr)_680px_minmax(0,1fr)] xl:gap-x-10">
-            <div class="mx-auto w-full max-w-[680px] xl:col-start-2 xl:row-start-1 xl:max-w-none">
+        <div
+            class:list={[
+                "mx-auto grid w-full grid-cols-1 gap-y-12",
+                hasToc
+                    ? "toc:grid-cols-[200px_minmax(0,680px)] toc:gap-x-14"
+                    : "toc:grid-cols-[minmax(0,1fr)_680px_minmax(0,1fr)] toc:gap-x-10",
+            ]}
+        >
+            <div class="mx-auto w-full max-w-[680px] toc:col-start-2 toc:row-start-1 toc:max-w-none">
                 <ArticleHeader
                     {...header}
                     title={data.title}
                     date={data.date}
                     description={data.description}
-                    thumbnail={data.thumbnail}
+                    thumbnail={
+                        entry.collection === "showcase"
+                            ? entry.data.thumbnail
+                            : undefined
+                    }
                 />
             </div>
 
-            <div class="mx-auto w-full max-w-[680px] xl:col-start-2 xl:row-start-2 xl:max-w-none">
+            <div class="mx-auto w-full max-w-[680px] toc:col-start-2 toc:row-start-2 toc:max-w-none">
                 <div>
                     <div class="markdown-body font-serif text-base">
                         <Content />
@@ -86,19 +98,19 @@ const showAside = alwaysShowAside || headings.length > 0;
             {showAside && (
                 <aside
                     class:list={[
-                        "hidden xl:col-start-1 xl:row-start-1 xl:row-span-2",
-                        alwaysShowAside ? "xl:flex xl:flex-col" : "xl:block",
+                        "hidden toc:col-start-1 toc:row-start-1 toc:row-span-2",
+                        alwaysShowAside ? "toc:flex toc:flex-col" : "toc:block",
                     ]}
                 >
                     <div
                         class:list={[
-                            "xl:sticky xl:flex xl:flex-col",
+                            "toc:sticky toc:flex toc:flex-col",
                             isArchive
-                                ? "xl:top-28 xl:max-h-[calc(100vh_-_9rem)]"
-                                : "xl:top-24 xl:max-h-[calc(100vh_-_8rem)]",
+                                ? "toc:top-28 toc:max-h-[calc(100vh_-_9rem)]"
+                                : "toc:top-24 toc:max-h-[calc(100vh_-_8rem)]",
                         ]}
                     >
-                        <div class="xl:flex xl:min-h-0 xl:flex-col">
+                        <div class="toc:flex toc:min-h-0 toc:flex-col">
                             <TableOfContents headings={headings} />
                         </div>
                     </div>

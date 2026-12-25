@@ -1,88 +1,184 @@
 ---
+import { getCollection } from "astro:content";
 import { icon } from "@/components/icons";
-import NavbarItem from "@/components/layout/navbar-item.astro";
+import { config } from "@/lib/config";
 import { isNavActive } from "@/lib/navigation";
 
 interface Props {
     title: string;
     items: { href: string; label: string }[];
+    avatar?: string;
 }
 
-const { title, items } = Astro.props;
+const { title, items, avatar } = Astro.props;
 const { pathname } = Astro.url;
+const isHome = pathname === "/";
+// "Home" is the brand link, so it is left out of the menu.
+const links = items;
 
-const isActive = (href: string) => isNavActive(href, pathname);
+const byNewest = (
+    a: { data: { date: string } },
+    b: { data: { date: string } },
+) => Date.parse(b.data.date) - Date.parse(a.data.date);
+const { sections } = config.ui.home;
+const [writeups, laboratory, showcases] = await Promise.all([
+    getCollection("writeups"),
+    getCollection("laboratory"),
+    getCollection("showcase"),
+]);
+
+// Titles only; filtered client-side by the search palette.
+const searchIndex = [
+    ...[...writeups].sort(byNewest).map(({ data }) => ({
+        title: data.title,
+        kind: sections.writeups,
+        href: `/post/${data.slug}/`,
+    })),
+    ...[...laboratory].sort(byNewest).map(({ data }) => ({
+        title: data.title,
+        kind: sections.laboratory,
+        href: `/lab/${data.slug}/`,
+    })),
+    ...[...showcases].sort(byNewest).map(({ data }) => ({
+        title: data.title,
+        kind: sections.showcase,
+        href: `/projects/${data.slug}/`,
+    })),
+];
 ---
 
-<header class="group/nav sticky top-0 z-50 w-full bg-background">
-    <div
-        aria-hidden="true"
-        class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-smooth-border to-transparent"
-    ></div>
-    <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-6">
-        <div class="flex flex-1 justify-start md:hidden">
-            <button
-                id="sidebar-toggle"
-                type="button"
-                aria-label="Open sidebar"
-                aria-expanded="false"
-                aria-controls="sidebar"
-                class="cursor-pointer rounded-md p-2 text-journal-light-muted transition-colors hover:bg-journal-accent/10 active:bg-journal-accent/10 dark:text-journal-dark-muted dark:hover:bg-journal-accent/20"
-            >
-                <Fragment set:html={icon("panel-left")} />
-            </button>
-        </div>
-
-        <a
-            href="/"
-            class="flex w-fit flex-none shrink-0 items-center text-sm font-bold tracking-tight transition-colors hover:text-journal-accent-text"
+<header
+    class="sh-top"
+    id="site-header"
+    data-avatar={isHome ? "hidden" : "shown"}
+>
+    <div class="sh-top__in">
+        <button
+            id="sidebar-toggle"
+            type="button"
+            aria-label="Open sidebar"
+            aria-expanded="false"
+            aria-controls="sidebar"
+            class="sh-icon-btn sh-menu-btn"
         >
+            <Fragment set:html={icon("menu")} />
+        </button>
+        <a class="sh-brand" href="/">
+            {avatar && (
+                <span class="sh-avatar">
+                    <img
+                        src={avatar}
+                        alt=""
+                        width="28"
+                        height="28"
+                        decoding="async"
+                    />
+                </span>
+            )}
             {title}
         </a>
 
-        <nav
-            aria-label="Primary navigation"
-            class="hidden flex-1 shrink-0 grow-0 items-center justify-center gap-1 md:flex"
-        >
-            {items.map(({ href, label }) => (
-                <NavbarItem href={href} active={isActive(href)}>
+        <nav class="sh-links" aria-label="Primary navigation">
+            {links.map(({ href, label }) => (
+                <a
+                    href={href}
+                    aria-current={
+                        isNavActive(href, pathname) ? "page" : undefined
+                    }
+                >
                     {label}
-                </NavbarItem>
+                </a>
             ))}
         </nav>
 
-        <div class="flex flex-1 items-center justify-end gap-2 md:flex-none">
-            <a
-                href="/bookmarks/"
-                aria-label="Bookmarks"
-                title="Bookmarks"
-                class="mr-2 inline-flex cursor-pointer rounded-full p-2 text-journal-light-muted transition-colors duration-100 hover:bg-journal-accent/10 hover:text-journal-accent-text dark:text-journal-dark-muted dark:hover:bg-journal-accent/20"
-            >
-                <Fragment set:html={icon("bookmark")} />
-            </a>
-
-            <span aria-hidden="true" class="h-5 w-px bg-smooth-border"></span>
-
+        <div class="sh-right">
             <button
+                class="sh-search"
+                id="search-open"
+                type="button"
+                aria-label="Search"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                >
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-3.5-3.5"></path>
+                </svg>
+                <span class="sh-search__label">Search</span>
+                <kbd id="search-kbd">Ctrl K</kbd>
+            </button>
+            <button
+                class="sh-icon-btn sh-theme"
                 id="theme-toggle"
                 type="button"
                 aria-label="Toggle dark mode"
                 aria-pressed="false"
                 title="Toggle dark mode"
-                class="theme-toggle cursor-pointer rounded-full p-2 text-journal-light-muted transition-colors duration-100 hover:bg-journal-accent/10 hover:text-journal-accent-text dark:text-journal-dark-muted dark:hover:bg-journal-accent/20"
             >
-                <span
-                    aria-hidden="true"
-                    class="theme-toggle__icon block transition-transform duration-300"
+                <svg
+                    class="sun"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
                 >
-                    <span class="theme-toggle__sun block">
-                        <Fragment set:html={icon("sun")} />
-                    </span>
-                    <span class="theme-toggle__moon block">
-                        <Fragment set:html={icon("moon")} />
-                    </span>
-                </span>
+                    <circle cx="12" cy="12" r="4.5"></circle>
+                    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+                </svg>
+                <svg
+                    class="moon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>
+                </svg>
             </button>
         </div>
     </div>
 </header>
+
+<div
+    class="sh-palette"
+    id="search-palette"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Search"
+>
+    <div class="sh-palette__box">
+        <label class="sh-palette__input">
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+            >
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input
+                id="search-input"
+                type="text"
+                placeholder="Search writeups, experiments, projects…"
+                autocomplete="off"
+            />
+            <kbd>Esc</kbd>
+        </label>
+        <ul class="sh-palette__list" id="search-list"></ul>
+    </div>
+</div>
+<script
+    is:inline
+    type="application/json"
+    id="search-index"
+    set:html={JSON.stringify(searchIndex)}
+/>
